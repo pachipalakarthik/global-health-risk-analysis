@@ -1,0 +1,94 @@
+stages:
+  data_ingestion:
+    cmd: python -m src.data_ingestion
+    deps:
+      - data/raw/Global Health Statistics.csv
+      - src/config.py
+      - src/data_ingestion.py
+    params:
+      - data.raw
+      - data.ingested
+      - data.target
+    outs:
+      - data/ingested/health_data.csv
+  data_preprocessing:
+    cmd: python -m src.data_preprocessing
+    deps:
+      - data/ingested/health_data.csv
+      - prior_sprints/preprocessing_config.json
+      - src/config.py
+      - src/data_ingestion.py
+      - src/data_preprocessing.py
+    params:
+      - data
+    outs:
+      - data/processed
+  feature_engineering:
+    cmd: python -m src.feature_engineering
+    deps:
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+      - data/processed/quality.json
+      - prior_sprints/preprocessing_config.json
+      - src/config.py
+      - src/feature_engineering.py
+    params:
+      - data
+      - outputs.reports
+    outs:
+      - reports/data_summary.json:
+          cache: false
+      - reports/training_feature_schema.json:
+          cache: false
+  model_building:
+    cmd: python -m src.model_building --mode full
+    deps:
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+      - reports/training_feature_schema.json
+      - prior_sprints/preprocessing_config.json
+      - src/config.py
+      - src/model_building.py
+      - src/feature_engineering.py
+      - requirements-dev.txt
+      - requirements.txt
+    params:
+      - data
+      - training
+      - tracking
+      - outputs
+    outs:
+      - models/best_pipeline.pkl:
+          cache: false
+      - models/input_schema.json:
+          cache: false
+      - reports/training:
+          cache: false
+  model_evaluation:
+    cmd: python -m src.model_evaluation --mode full
+    deps:
+      - data/processed/X_test.csv
+      - data/processed/y_test.csv
+      - models/best_pipeline.pkl
+      - reports/training
+      - prior_sprints/final_health_prevalence_model.joblib
+      - src/config.py
+      - src/model_building.py
+      - src/feature_engineering.py
+      - src/model_evaluation.py
+    params:
+      - data
+      - outputs
+      - tracking
+    outs:
+      - reports/model_comparison.csv:
+          cache: false
+      - reports/feature_importance.csv:
+          cache: false
+      - reports/best_params.json:
+          cache: false
+      - reports/figures:
+          cache: false
+    metrics:
+      - reports/metrics.json:
+          cache: false

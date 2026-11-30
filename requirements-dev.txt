@@ -1,0 +1,7 @@
+-r requirements.txt
+optuna==4.7.0
+mlflow==3.9.0
+dvc==3.66.1
+matplotlib==3.10.8
+PyYAML==6.0.3
+pytest==8.4.2

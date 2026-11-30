@@ -1,0 +1,12 @@
+{
+  "mode": "full",
+  "winner": "DummyRegressor",
+  "best_params": {},
+  "cv_rmse": 5.742435074696153,
+  "train_rows": 160000,
+  "seed": 42,
+  "folds": 3,
+  "trials_per_tunable_model": 10,
+  "selection_basis": "Minimum mean 3-fold CV RMSE on training rows",
+  "sklearn_version": "1.8.0"
+}

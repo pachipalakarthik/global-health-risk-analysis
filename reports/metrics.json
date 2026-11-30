@@ -1,0 +1,19 @@
+{
+  "mode": "full",
+  "selected_model": "DummyRegressor",
+  "model_version": "5f7f5de1c691",
+  "evaluation_source": "Approved 40,000-row holdout previously scored in Sprint 3",
+  "evaluation_rows": 40000,
+  "training_rows": 160000,
+  "cv_rmse": 5.742435074696153,
+  "metrics": {
+    "mae": 5.017987838921875,
+    "rmse": 5.780845926784508,
+    "r2": -9.145401511645446e-07
+  },
+  "sprint_3_same_holdout": {
+    "mae": 5.018198618110626,
+    "rmse": 5.78103610438166,
+    "r2": -6.6711450053214e-05
+  }
+}

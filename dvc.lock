@@ -1,0 +1,278 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python -m src.data_ingestion
+    deps:
+    - path: data/raw/Global Health Statistics.csv
+      hash: md5
+      md5: 1195d0c828ebba82169f270188f62bfa
+      size: 134217036
+    - path: src/config.py
+      hash: md5
+      md5: 9007bb6858b651f856a22195fbf7e3fb
+      size: 1685
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: a6b9b54ade99773686dd96178aa7916f
+      size: 1916
+    params:
+      params.yaml:
+        data.ingested: data/ingested/health_data.csv
+        data.raw: data/raw/Global Health Statistics.csv
+        data.target: Prevalence Rate (%)
+    outs:
+    - path: data/ingested/health_data.csv
+      hash: md5
+      md5: 1195d0c828ebba82169f270188f62bfa
+      size: 134217036
+  data_preprocessing:
+    cmd: python -m src.data_preprocessing
+    deps:
+    - path: data/ingested/health_data.csv
+      hash: md5
+      md5: 1195d0c828ebba82169f270188f62bfa
+      size: 134217036
+    - path: prior_sprints/preprocessing_config.json
+      hash: md5
+      md5: 0942f45e78162b03a8195592e12659b6
+      size: 1435
+    - path: src/config.py
+      hash: md5
+      md5: 9007bb6858b651f856a22195fbf7e3fb
+      size: 1685
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: a6b9b54ade99773686dd96178aa7916f
+      size: 1916
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: e75969caed8b6ac4e1465206b1f95a7f
+      size: 4229
+    params:
+      params.yaml:
+        data:
+          raw: data/raw/Global Health Statistics.csv
+          ingested: data/ingested/health_data.csv
+          processed: data/processed
+          contract: prior_sprints/preprocessing_config.json
+          target: Prevalence Rate (%)
+          sample_size: 200000
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 152631d3282d3a77d07120050eb9eb56.dir
+      size: 187151821
+      nfiles: 7
+  feature_engineering:
+    cmd: python -m src.feature_engineering
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: f6a90d6047a9727a1fc4e40be203af92
+      size: 11197577
+    - path: data/processed/quality.json
+      hash: md5
+      md5: e8becc3e60c74bcd6859339b6fab1753
+      size: 1357
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 38d37375d64d3d1e1c38cb73e18e0085
+      size: 864741
+    - path: prior_sprints/preprocessing_config.json
+      hash: md5
+      md5: 0942f45e78162b03a8195592e12659b6
+      size: 1435
+    - path: src/config.py
+      hash: md5
+      md5: 9007bb6858b651f856a22195fbf7e3fb
+      size: 1685
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 5955e7e5e0d850c626957a9b1cb6c944
+      size: 4165
+    params:
+      params.yaml:
+        data:
+          raw: data/raw/Global Health Statistics.csv
+          ingested: data/ingested/health_data.csv
+          processed: data/processed
+          contract: prior_sprints/preprocessing_config.json
+          target: Prevalence Rate (%)
+          sample_size: 200000
+          test_size: 0.2
+          seed: 42
+        outputs.reports: reports
+    outs:
+    - path: reports/data_summary.json
+      hash: md5
+      md5: ceba14e3de6d8c1d6532f09e52a96892
+      size: 8749
+    - path: reports/training_feature_schema.json
+      hash: md5
+      md5: 4917880bf94ed91d7f7a0d7bf12db9ce
+      size: 3616
+  model_building:
+    cmd: python -m src.model_building --mode full
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: f6a90d6047a9727a1fc4e40be203af92
+      size: 11197577
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 38d37375d64d3d1e1c38cb73e18e0085
+      size: 864741
+    - path: prior_sprints/preprocessing_config.json
+      hash: md5
+      md5: 0942f45e78162b03a8195592e12659b6
+      size: 1435
+    - path: reports/training_feature_schema.json
+      hash: md5
+      md5: 4917880bf94ed91d7f7a0d7bf12db9ce
+      size: 3616
+    - path: requirements-dev.txt
+      hash: md5
+      md5: 74bb12a324a42931fdfa0eb846d40dcd
+      size: 107
+    - path: requirements.txt
+      hash: md5
+      md5: d66a41af25b75a6b86eb17e5871f49e0
+      size: 93
+    - path: src/config.py
+      hash: md5
+      md5: 9007bb6858b651f856a22195fbf7e3fb
+      size: 1685
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 5955e7e5e0d850c626957a9b1cb6c944
+      size: 4165
+    - path: src/model_building.py
+      hash: md5
+      md5: 9a4acfbd772c4f056f41a7d64ed11e9f
+      size: 10870
+    params:
+      params.yaml:
+        data:
+          raw: data/raw/Global Health Statistics.csv
+          ingested: data/ingested/health_data.csv
+          processed: data/processed
+          contract: prior_sprints/preprocessing_config.json
+          target: Prevalence Rate (%)
+          sample_size: 200000
+          test_size: 0.2
+          seed: 42
+        outputs:
+          models: models
+          model: best_pipeline.pkl
+          reports: reports
+          demo: demo_outputs
+        tracking:
+          uri: sqlite:///mlflow.db
+          artifact_root: mlruns
+          experiment: Global_Health_Prevalence_Prediction
+        training:
+          mode: full
+          folds: 3
+          trials: 10
+          jobs: 2
+          demo_rows: 10000
+          demo_trials: 2
+          demo_validation_size: 0.2
+    outs:
+    - path: models/best_pipeline.pkl
+      hash: md5
+      md5: c5eeee33af2e95576759a19f4778fc7b
+      size: 3184
+    - path: models/input_schema.json
+      hash: md5
+      md5: 4989071c1acfd6208315bb33d43a4570
+      size: 3646
+    - path: reports/training
+      hash: md5
+      md5: f4a26012d465e66f0aadbd88595ccf8f.dir
+      size: 8655
+      nfiles: 3
+  model_evaluation:
+    cmd: python -m src.model_evaluation --mode full
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: f629797c4615d26dfda66ec934536ddc
+      size: 2799052
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: bb13cb0e14fbac335a8387b733844108
+      size: 216167
+    - path: models/best_pipeline.pkl
+      hash: md5
+      md5: c5eeee33af2e95576759a19f4778fc7b
+      size: 3184
+    - path: prior_sprints/final_health_prevalence_model.joblib
+      hash: md5
+      md5: bffbde661e2339da1364b94a823344db
+      size: 8951
+    - path: reports/training
+      hash: md5
+      md5: f4a26012d465e66f0aadbd88595ccf8f.dir
+      size: 8655
+      nfiles: 3
+    - path: src/config.py
+      hash: md5
+      md5: 9007bb6858b651f856a22195fbf7e3fb
+      size: 1685
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 5955e7e5e0d850c626957a9b1cb6c944
+      size: 4165
+    - path: src/model_building.py
+      hash: md5
+      md5: 9a4acfbd772c4f056f41a7d64ed11e9f
+      size: 10870
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: c84f881108affa2dcc8f349207c0ec3a
+      size: 6543
+    params:
+      params.yaml:
+        data:
+          raw: data/raw/Global Health Statistics.csv
+          ingested: data/ingested/health_data.csv
+          processed: data/processed
+          contract: prior_sprints/preprocessing_config.json
+          target: Prevalence Rate (%)
+          sample_size: 200000
+          test_size: 0.2
+          seed: 42
+        outputs:
+          models: models
+          model: best_pipeline.pkl
+          reports: reports
+          demo: demo_outputs
+        tracking:
+          uri: sqlite:///mlflow.db
+          artifact_root: mlruns
+          experiment: Global_Health_Prevalence_Prediction
+    outs:
+    - path: reports/best_params.json
+      hash: md5
+      md5: b9c885c5f4c6d54957f995bd813fa871
+      size: 289
+    - path: reports/feature_importance.csv
+      hash: md5
+      md5: 50dfc4e962045b42b7f205f263b4fa7d
+      size: 293
+    - path: reports/figures
+      hash: md5
+      md5: 1d07fd82e698f90ee3f173661adba2f8.dir
+      size: 165166
+      nfiles: 3
+    - path: reports/metrics.json
+      hash: md5
+      md5: 1d99311668fde5a45221215759042115
+      size: 504
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: f3ae4388d4cea9cac4d2c480b45c95b4
+      size: 1636

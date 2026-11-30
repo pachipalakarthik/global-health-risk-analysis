@@ -1,0 +1,16 @@
+myenv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.tmp
+.env
+.streamlit/secrets.toml
+mlflow.db*
+mlruns/
+logs/
+demo_outputs/
+data/ingested/
+data/processed/
+*.zip

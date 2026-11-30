@@ -1,0 +1,166 @@
+{
+  "target": "Prevalence Rate (%)",
+  "prediction_unit": "percent",
+  "fields": [
+    {
+      "name": "Country",
+      "unit": "category",
+      "description": "Country label recorded in the dataset.",
+      "type": "string",
+      "choices": [
+        "Argentina",
+        "Australia",
+        "Brazil",
+        "Canada",
+        "China",
+        "France",
+        "Germany",
+        "India",
+        "Indonesia",
+        "Italy",
+        "Japan",
+        "Mexico",
+        "Nigeria",
+        "Russia",
+        "Saudi Arabia",
+        "South Africa",
+        "South Korea",
+        "Turkey",
+        "UK",
+        "USA"
+      ],
+      "default": "Japan"
+    },
+    {
+      "name": "Year",
+      "unit": "year",
+      "description": "Recorded observation year.",
+      "type": "number",
+      "minimum": 2000.0,
+      "maximum": 2024.0,
+      "default": 2012.0
+    },
+    {
+      "name": "Disease Name",
+      "unit": "category",
+      "description": "Disease label recorded in the dataset.",
+      "type": "string",
+      "choices": [
+        "Alzheimer's Disease",
+        "Asthma",
+        "COVID-19",
+        "Cancer",
+        "Cholera",
+        "Dengue",
+        "Diabetes",
+        "Ebola",
+        "HIV/AIDS",
+        "Hepatitis",
+        "Hypertension",
+        "Influenza",
+        "Leprosy",
+        "Malaria",
+        "Measles",
+        "Parkinson's Disease",
+        "Polio",
+        "Rabies",
+        "Tuberculosis",
+        "Zika"
+      ],
+      "default": "Polio"
+    },
+    {
+      "name": "Age Group",
+      "unit": "category",
+      "description": "Age-band label.",
+      "type": "string",
+      "choices": [
+        "0-18",
+        "19-35",
+        "36-60",
+        "61+"
+      ],
+      "default": "19-35"
+    },
+    {
+      "name": "Gender",
+      "unit": "category",
+      "description": "Gender label as recorded.",
+      "type": "string",
+      "choices": [
+        "Female",
+        "Male",
+        "Other"
+      ],
+      "default": "Male"
+    },
+    {
+      "name": "Healthcare Access (%)",
+      "unit": "percent",
+      "description": "Recorded measure of healthcare access.",
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 100.0,
+      "default": 75.06
+    },
+    {
+      "name": "Doctors per 1000",
+      "unit": "per 1,000 people",
+      "description": "Recorded doctor availability.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 5.0,
+      "default": 2.75
+    },
+    {
+      "name": "Hospital Beds per 1000",
+      "unit": "per 1,000 people",
+      "description": "Recorded hospital-bed availability.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 10.0,
+      "default": 5.24
+    },
+    {
+      "name": "Per Capita Income (USD)",
+      "unit": "USD per person",
+      "description": "Recorded income per person.",
+      "type": "number",
+      "minimum": 501.0,
+      "maximum": 100000.0,
+      "default": 50682.0
+    },
+    {
+      "name": "Education Index",
+      "unit": "index",
+      "description": "Recorded education index.",
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.9,
+      "default": 0.65
+    },
+    {
+      "name": "Urbanization Rate (%)",
+      "unit": "percent",
+      "description": "Recorded urbanization rate.",
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 90.0,
+      "default": 55.01
+    }
+  ],
+  "required_columns": [
+    "Country",
+    "Year",
+    "Disease Name",
+    "Age Group",
+    "Gender",
+    "Healthcare Access (%)",
+    "Doctors per 1000",
+    "Hospital Beds per 1000",
+    "Per Capita Income (USD)",
+    "Education Index",
+    "Urbanization Rate (%)"
+  ],
+  "sklearn_version": "1.8.0"
+}

@@ -1,0 +1,26 @@
+data:
+  raw: data/raw/Global Health Statistics.csv
+  ingested: data/ingested/health_data.csv
+  processed: data/processed
+  contract: prior_sprints/preprocessing_config.json
+  target: Prevalence Rate (%)
+  sample_size: 200000
+  test_size: 0.20
+  seed: 42
+training:
+  mode: full
+  folds: 3
+  trials: 10
+  jobs: 2
+  demo_rows: 10000
+  demo_trials: 2
+  demo_validation_size: 0.20
+tracking:
+  uri: sqlite:///mlflow.db
+  artifact_root: mlruns
+  experiment: Global_Health_Prevalence_Prediction
+outputs:
+  models: models
+  model: best_pipeline.pkl
+  reports: reports
+  demo: demo_outputs

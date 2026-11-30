@@ -1,0 +1,63 @@
+{
+  "target": "Prevalence Rate (%)",
+  "random_state": 42,
+  "sample_size": 200000,
+  "split_method": "random_row_80_20",
+  "test_size": 0.2,
+  "train_rows": 160000,
+  "test_rows": 40000,
+  "feature_columns": [
+    "Country",
+    "Year",
+    "Disease Name",
+    "Age Group",
+    "Gender",
+    "Healthcare Access (%)",
+    "Doctors per 1000",
+    "Hospital Beds per 1000",
+    "Per Capita Income (USD)",
+    "Education Index",
+    "Urbanization Rate (%)"
+  ],
+  "numeric_features": [
+    "Year",
+    "Healthcare Access (%)",
+    "Doctors per 1000",
+    "Hospital Beds per 1000",
+    "Per Capita Income (USD)",
+    "Education Index",
+    "Urbanization Rate (%)"
+  ],
+  "categorical_features": [
+    "Country",
+    "Disease Name",
+    "Age Group",
+    "Gender"
+  ],
+  "excluded_features": [
+    "Population Affected",
+    "Incidence Rate (%)",
+    "Mortality Rate (%)",
+    "Recovery Rate (%)",
+    "DALYs",
+    "Improvement in 5 Years (%)",
+    "Disease Category",
+    "Treatment Type",
+    "Average Treatment Cost (USD)",
+    "Availability of Vaccines/Treatment"
+  ],
+  "audit_key_columns": [
+    "Country",
+    "Year",
+    "Disease Name",
+    "Age Group",
+    "Gender"
+  ],
+  "shared_train_test_keys": 25150,
+  "test_rows_with_training_key": 29529,
+  "numeric_imputation": "median",
+  "numeric_scaler": "StandardScaler",
+  "categorical_imputation": "most_frequent",
+  "one_hot_handle_unknown": "ignore",
+  "encoded_feature_count": 54
+}

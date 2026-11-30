@@ -1,0 +1,17 @@
+**
+!requirements.txt
+!app.py
+!src/
+!src/__init__.py
+!src/inference.py
+!.streamlit/
+!.streamlit/config.toml
+!models/
+!models/best_pipeline.pkl
+!models/input_schema.json
+!reports/
+!reports/data_summary.json
+!reports/metrics.json
+!reports/model_comparison.csv
+!reports/figures/
+!reports/figures/*.png

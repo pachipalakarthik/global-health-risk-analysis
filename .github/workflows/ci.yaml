@@ -1,0 +1,36 @@
+name: Verify Global Health app
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - name: Install verified dependency versions
+        run: python -m pip install -r requirements-dev.txt
+      - name: Require checked-in deployment artifacts
+        run: |
+          test -f models/best_pipeline.pkl
+          test -f models/input_schema.json
+          test -f reports/metrics.json
+          test -f reports/data_summary.json
+          test -f reports/model_comparison.csv
+      - name: Check Python and YAML configuration
+        run: |
+          python -m compileall -q src tests app.py main.py
+          python -c "from pathlib import Path; import yaml; from src.config import load_config; load_config(); assert len(yaml.safe_load(Path('dvc.yaml').read_text())['stages']) == 5; import app"
+      - name: Run automated tests
+        run: python -m pytest tests -v
+      - name: Build inference image
+        run: docker build -t global-health-app:ci .
+      - name: Start container and check Streamlit health
+        run: |
+          docker run -d --name health-ci -p 127.0.0.1:8502:8501 global-health-app:ci
+          trap 'docker logs health-ci; docker rm -f health-ci' EXIT
+          curl --fail --retry 15 --retry-delay 2 --retry-all-errors http://127.0.0.1:8502/_stcore/health

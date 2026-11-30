@@ -1,0 +1,428 @@
+{
+  "raw_rows": 1000000,
+  "cleaned_rows": 1000000,
+  "columns": 22,
+  "missing_cells_before": 0,
+  "missing_cells_after": 0,
+  "dropped_targets": 0,
+  "duplicates_removed": 0,
+  "invalid_by_field": {
+    "Prevalence Rate (%)": 0,
+    "Incidence Rate (%)": 0,
+    "Mortality Rate (%)": 0,
+    "Healthcare Access (%)": 0,
+    "Recovery Rate (%)": 0,
+    "Urbanization Rate (%)": 0,
+    "Population Affected": 0,
+    "Doctors per 1000": 0,
+    "Hospital Beds per 1000": 0,
+    "Average Treatment Cost (USD)": 0,
+    "DALYs": 0,
+    "Per Capita Income (USD)": 0,
+    "Education Index": 0,
+    "Year": 0
+  },
+  "improvement_outside_review_range": 0,
+  "rows_labelled_covid_before_2020": 40280,
+  "modeling_rows": 200000,
+  "train_rows": 160000,
+  "test_rows": 40000,
+  "shared_test_key_fraction": 0.738225,
+  "disease_count": 20,
+  "country_count": 20,
+  "year_min": 2000,
+  "year_max": 2024,
+  "training_iqr_flags": {
+    "Year": 0,
+    "Prevalence Rate (%)": 0,
+    "Incidence Rate (%)": 0,
+    "Mortality Rate (%)": 0,
+    "Population Affected": 0,
+    "Healthcare Access (%)": 0,
+    "Doctors per 1000": 0,
+    "Hospital Beds per 1000": 0,
+    "Average Treatment Cost (USD)": 0,
+    "Recovery Rate (%)": 0,
+    "DALYs": 0,
+    "Improvement in 5 Years (%)": 0,
+    "Per Capita Income (USD)": 0,
+    "Education Index": 0,
+    "Urbanization Rate (%)": 0
+  },
+  "retained_features": [
+    "Country",
+    "Year",
+    "Disease Name",
+    "Age Group",
+    "Gender",
+    "Healthcare Access (%)",
+    "Doctors per 1000",
+    "Hospital Beds per 1000",
+    "Per Capita Income (USD)",
+    "Education Index",
+    "Urbanization Rate (%)"
+  ],
+  "excluded_features": [
+    "Population Affected",
+    "Incidence Rate (%)",
+    "Mortality Rate (%)",
+    "Recovery Rate (%)",
+    "DALYs",
+    "Improvement in 5 Years (%)",
+    "Disease Category",
+    "Treatment Type",
+    "Average Treatment Cost (USD)",
+    "Availability of Vaccines/Treatment"
+  ],
+  "engineered_features": [],
+  "feature_decision": "Sprint 3 tested two products and a feature filter. The original 11 fields were retained.",
+  "by_country": [
+    {
+      "label": "Argentina",
+      "mean": 10.031814500822472,
+      "rows": 7903
+    },
+    {
+      "label": "Australia",
+      "mean": 10.010698151950718,
+      "rows": 7792
+    },
+    {
+      "label": "Brazil",
+      "mean": 10.022668500687757,
+      "rows": 7997
+    },
+    {
+      "label": "Canada",
+      "mean": 10.101898972173476,
+      "rows": 7978
+    },
+    {
+      "label": "China",
+      "mean": 9.964433652875883,
+      "rows": 7928
+    },
+    {
+      "label": "France",
+      "mean": 10.06319658763016,
+      "rows": 7971
+    },
+    {
+      "label": "Germany",
+      "mean": 10.0995275883447,
+      "rows": 8065
+    },
+    {
+      "label": "India",
+      "mean": 10.09651746860624,
+      "rows": 8043
+    },
+    {
+      "label": "Indonesia",
+      "mean": 10.074277192537123,
+      "rows": 7879
+    },
+    {
+      "label": "Italy",
+      "mean": 10.021243523316063,
+      "rows": 8106
+    },
+    {
+      "label": "Japan",
+      "mean": 10.052739911417323,
+      "rows": 8128
+    },
+    {
+      "label": "Mexico",
+      "mean": 10.136717165393765,
+      "rows": 7987
+    },
+    {
+      "label": "Nigeria",
+      "mean": 10.18927445584188,
+      "rows": 7994
+    },
+    {
+      "label": "Russia",
+      "mean": 10.117700123915737,
+      "rows": 8070
+    },
+    {
+      "label": "Saudi Arabia",
+      "mean": 10.041210119641077,
+      "rows": 8024
+    },
+    {
+      "label": "South Africa",
+      "mean": 10.007521112767014,
+      "rows": 8052
+    },
+    {
+      "label": "South Korea",
+      "mean": 10.073452146028615,
+      "rows": 8108
+    },
+    {
+      "label": "Turkey",
+      "mean": 10.05671755725191,
+      "rows": 7860
+    },
+    {
+      "label": "UK",
+      "mean": 10.081057142857142,
+      "rows": 8050
+    },
+    {
+      "label": "USA",
+      "mean": 10.012154990700559,
+      "rows": 8065
+    }
+  ],
+  "by_disease": [
+    {
+      "label": "Alzheimer's Disease",
+      "mean": 10.075087763289869,
+      "rows": 7976
+    },
+    {
+      "label": "Asthma",
+      "mean": 10.078011001375172,
+      "rows": 7999
+    },
+    {
+      "label": "COVID-19",
+      "mean": 10.058759689922482,
+      "rows": 7998
+    },
+    {
+      "label": "Cancer",
+      "mean": 10.058298245614035,
+      "rows": 7980
+    },
+    {
+      "label": "Cholera",
+      "mean": 10.048140703517587,
+      "rows": 8159
+    },
+    {
+      "label": "Dengue",
+      "mean": 10.114829594745322,
+      "rows": 8069
+    },
+    {
+      "label": "Diabetes",
+      "mean": 10.12173100871731,
+      "rows": 8030
+    },
+    {
+      "label": "Ebola",
+      "mean": 10.030388139475694,
+      "rows": 7858
+    },
+    {
+      "label": "HIV/AIDS",
+      "mean": 10.043830695805074,
+      "rows": 7962
+    },
+    {
+      "label": "Hepatitis",
+      "mean": 9.9923137856139,
+      "rows": 7827
+    },
+    {
+      "label": "Hypertension",
+      "mean": 10.092657702940437,
+      "rows": 7958
+    },
+    {
+      "label": "Influenza",
+      "mean": 9.933686641697879,
+      "rows": 8010
+    },
+    {
+      "label": "Leprosy",
+      "mean": 10.139583385777218,
+      "rows": 7945
+    },
+    {
+      "label": "Malaria",
+      "mean": 10.099509179467965,
+      "rows": 8007
+    },
+    {
+      "label": "Measles",
+      "mean": 10.050671014674526,
+      "rows": 7973
+    },
+    {
+      "label": "Parkinson's Disease",
+      "mean": 10.124375544764039,
+      "rows": 8031
+    },
+    {
+      "label": "Polio",
+      "mean": 10.082739692607953,
+      "rows": 8198
+    },
+    {
+      "label": "Rabies",
+      "mean": 10.06071992976295,
+      "rows": 7973
+    },
+    {
+      "label": "Tuberculosis",
+      "mean": 9.961341925701289,
+      "rows": 7914
+    },
+    {
+      "label": "Zika",
+      "mean": 10.08607033075126,
+      "rows": 8133
+    }
+  ],
+  "by_year": [
+    {
+      "label": 2000.0,
+      "mean": 10.010572728699199,
+      "rows": 6373
+    },
+    {
+      "label": 2001.0,
+      "mean": 10.080631313131313,
+      "rows": 6336
+    },
+    {
+      "label": 2002.0,
+      "mean": 10.032313352751801,
+      "rows": 6523
+    },
+    {
+      "label": 2003.0,
+      "mean": 10.011998147004324,
+      "rows": 6476
+    },
+    {
+      "label": 2004.0,
+      "mean": 10.11530913565057,
+      "rows": 6502
+    },
+    {
+      "label": 2005.0,
+      "mean": 10.04431064028665,
+      "rows": 6419
+    },
+    {
+      "label": 2006.0,
+      "mean": 10.050289217227288,
+      "rows": 6362
+    },
+    {
+      "label": 2007.0,
+      "mean": 10.130169569202566,
+      "rows": 6546
+    },
+    {
+      "label": 2008.0,
+      "mean": 9.92271647934146,
+      "rows": 6317
+    },
+    {
+      "label": 2009.0,
+      "mean": 10.194792705735662,
+      "rows": 6416
+    },
+    {
+      "label": 2010.0,
+      "mean": 10.13237202709088,
+      "rows": 6349
+    },
+    {
+      "label": 2011.0,
+      "mean": 10.065574638844302,
+      "rows": 6230
+    },
+    {
+      "label": 2012.0,
+      "mean": 10.248859070935342,
+      "rows": 6372
+    },
+    {
+      "label": 2013.0,
+      "mean": 10.08363807728558,
+      "rows": 6366
+    },
+    {
+      "label": 2014.0,
+      "mean": 10.07590031152648,
+      "rows": 6420
+    },
+    {
+      "label": 2015.0,
+      "mean": 10.010135072908673,
+      "rows": 6515
+    },
+    {
+      "label": 2016.0,
+      "mean": 9.94045918367347,
+      "rows": 6468
+    },
+    {
+      "label": 2017.0,
+      "mean": 10.075695843828715,
+      "rows": 6352
+    },
+    {
+      "label": 2018.0,
+      "mean": 10.003145259938838,
+      "rows": 6540
+    },
+    {
+      "label": 2019.0,
+      "mean": 10.083047799337436,
+      "rows": 6339
+    },
+    {
+      "label": 2020.0,
+      "mean": 10.061902985074628,
+      "rows": 6432
+    },
+    {
+      "label": 2021.0,
+      "mean": 10.000053383576699,
+      "rows": 6369
+    },
+    {
+      "label": 2022.0,
+      "mean": 10.061821785317902,
+      "rows": 6307
+    },
+    {
+      "label": 2023.0,
+      "mean": 9.963138662837082,
+      "rows": 6267
+    },
+    {
+      "label": 2024.0,
+      "mean": 10.17157401623985,
+      "rows": 6404
+    }
+  ],
+  "training_indicator_means": {
+    "Year": 2011.97904375,
+    "Healthcare Access (%)": 75.02834112500001,
+    "Doctors per 1000": 2.746849375,
+    "Hospital Beds per 1000": 5.237008875,
+    "Per Capita Income (USD)": 50463.6134,
+    "Education Index": 0.649850875,
+    "Urbanization Rate (%)": 55.008880000000005
+  },
+  "training_target_correlations": {
+    "Year": -0.0004486082164624012,
+    "Healthcare Access (%)": -0.0004931325500655009,
+    "Doctors per 1000": 0.0014998549419509616,
+    "Hospital Beds per 1000": 0.0006589841121079421,
+    "Per Capita Income (USD)": -0.0018425027214841365,
+    "Education Index": -0.0033575633393745663,
+    "Urbanization Rate (%)": 0.00042487897370558573
+  }
+}

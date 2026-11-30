@@ -1,0 +1,6 @@
+myenv/
+.venv/
+__pycache__/
+mlruns/
+demo_outputs/
+logs/
